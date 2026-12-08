@@ -1,5 +1,5 @@
 // ============================================================
-// SECCIONES — padding, línea divisoria y columnas
+// SECCIONES — padding y columnas (sin líneas divisorias: el fondo es continuo)
 // ============================================================
 
 @use "../utilities/variables" as *;
@@ -7,7 +7,6 @@
 
 .seccion {
     padding: $space-section $space-side;
-    border-top: 1px solid $color-hairline;
     text-align: center;
 
     @include mq-max($bp-md-max) {

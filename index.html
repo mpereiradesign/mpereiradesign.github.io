@@ -211,24 +211,45 @@
             <div class="ancho-media proceso">
                 <h3>Proceso de Agenda OM mobile app</h3>
 
-                <div id="carousel-proceso" class="carousel slide carousel-proceso" data-bs-interval="false" data-bs-wrap="false" role="region" aria-roledescription="carrusel" aria-label="Proceso de Agenda OM, 5 etapas. Usá las flechas del teclado para avanzar.">
+                <div id="carousel-proceso" class="carousel slide carousel-proceso" data-bs-interval="false" data-bs-wrap="false" role="region" aria-roledescription="carrusel" aria-label="Proceso de Agenda OM, 6 etapas. Usá las flechas del teclado para avanzar.">
                     <div class="proceso-head">
                         <div class="etapas">
-                            <button type="button" class="etapa" data-bs-target="#carousel-proceso" data-bs-slide-to="0" aria-current="true">1 · Investigar</button>
-                            <button type="button" class="etapa" data-bs-target="#carousel-proceso" data-bs-slide-to="1" aria-current="false">2 · Definir</button>
-                            <button type="button" class="etapa" data-bs-target="#carousel-proceso" data-bs-slide-to="2" aria-current="false">3 · Estructurar</button>
-                            <button type="button" class="etapa" data-bs-target="#carousel-proceso" data-bs-slide-to="3" aria-current="false">4 · Diseñar</button>
-                            <button type="button" class="etapa" data-bs-target="#carousel-proceso" data-bs-slide-to="4" aria-current="false">5 · Validar</button>
+                            <button type="button" class="etapa" data-bs-target="#carousel-proceso" data-bs-slide-to="0" aria-current="true">1 · Moodboard</button>
+                            <button type="button" class="etapa" data-bs-target="#carousel-proceso" data-bs-slide-to="1" aria-current="false">2 · Investigar</button>
+                            <button type="button" class="etapa" data-bs-target="#carousel-proceso" data-bs-slide-to="2" aria-current="false">3 · Definir</button>
+                            <button type="button" class="etapa" data-bs-target="#carousel-proceso" data-bs-slide-to="3" aria-current="false">4 · Estructurar</button>
+                            <button type="button" class="etapa" data-bs-target="#carousel-proceso" data-bs-slide-to="4" aria-current="false">5 · Diseñar</button>
+                            <button type="button" class="etapa" data-bs-target="#carousel-proceso" data-bs-slide-to="5" aria-current="false">6 · Validar</button>
                         </div>
                         <p class="proceso-ayuda">Abrí cada lámina para verla en grande</p>
                     </div>
 
                     <div class="carousel-inner">
 
-                        <div class="carousel-item active" role="group" aria-roledescription="etapa" aria-label="1 de 5: Investigar">
+                        <div class="carousel-item active" role="group" aria-roledescription="etapa" aria-label="1 de 6: Moodboard">
                             <div class="fase">
                                 <div>
                                     <div class="numero">1</div>
+                                    <h4>Moodboard</h4>
+                                    <ul class="tags">
+                                        <li class="tag">Inspiración</li>
+                                        <li class="tag">Paleta de color</li>
+                                        <li class="tag">Clima de la marca</li>
+                                    </ul>
+                                    <p>Arranqué buscando el clima de la app: naturaleza, espacios de calma y rituales de bienestar, con el verde como color principal. Ese moodboard fue la guía visual de todo lo que vino después.</p>
+                                </div>
+                                <div class="fase-laminas">
+                                    <button type="button" class="lamina lamina-ancha" data-bs-toggle="modal" data-bs-target="#visor">
+                                        <img src="img/proceso-moodboard.webp" width="687" height="495" loading="lazy" alt="Moodboard de Agenda OM: plantas, espacios de yoga, rituales y la paleta verde de la marca." />
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="carousel-item" role="group" aria-roledescription="etapa" aria-label="2 de 6: Investigar">
+                            <div class="fase">
+                                <div>
+                                    <div class="numero">2</div>
                                     <h4>Investigar</h4>
                                     <ul class="tags">
                                         <li class="tag">Investigación de mercado</li>
@@ -248,10 +269,10 @@
                             </div>
                         </div>
 
-                        <div class="carousel-item" role="group" aria-roledescription="etapa" aria-label="2 de 5: Definir">
+                        <div class="carousel-item" role="group" aria-roledescription="etapa" aria-label="3 de 6: Definir">
                             <div class="fase">
                                 <div>
-                                    <div class="numero">2</div>
+                                    <div class="numero">3</div>
                                     <h4>Definir</h4>
                                     <ul class="tags">
                                         <li class="tag">Problema, objetivo y solución</li>
@@ -272,10 +293,10 @@
                             </div>
                         </div>
 
-                        <div class="carousel-item" role="group" aria-roledescription="etapa" aria-label="3 de 5: Estructurar">
+                        <div class="carousel-item" role="group" aria-roledescription="etapa" aria-label="4 de 6: Estructurar">
                             <div class="fase">
                                 <div>
-                                    <div class="numero">3</div>
+                                    <div class="numero">4</div>
                                     <h4>Estructurar</h4>
                                     <ul class="tags">
                                         <li class="tag">Card sorting</li>
@@ -296,10 +317,10 @@
                             </div>
                         </div>
 
-                        <div class="carousel-item" role="group" aria-roledescription="etapa" aria-label="4 de 5: Diseñar">
+                        <div class="carousel-item" role="group" aria-roledescription="etapa" aria-label="5 de 6: Diseñar">
                             <div class="fase">
                                 <div>
-                                    <div class="numero">4</div>
+                                    <div class="numero">5</div>
                                     <h4>Diseñar</h4>
                                     <ul class="tags">
                                         <li class="tag">Bocetos</li>
@@ -310,9 +331,6 @@
                                     <p>Pasé de los primeros bocetos a wireframes digitales de alta fidelidad, armé un UI Kit para mantener todo consistente y revisé el diseño con una evaluación heurística.</p>
                                 </div>
                                 <div class="fase-laminas">
-                                    <button type="button" class="lamina lamina-moodboard" data-bs-toggle="modal" data-bs-target="#visor">
-                                        <img src="img/proceso-moodboard.webp" width="687" height="495" loading="lazy" alt="Moodboard de Agenda OM: plantas, espacios de yoga, rituales y la paleta verde de la marca." />
-                                    </button>
                                     <button type="button" class="lamina" data-bs-toggle="modal" data-bs-target="#visor">
                                         <img src="img/proceso-wireframes-baja.webp" width="687" height="729" loading="lazy" alt="Wireframes a mano, wireframes digitales de baja fidelidad y wireframes con grillas iOS, pantalla por pantalla." />
                                     </button>
@@ -323,10 +341,10 @@
                             </div>
                         </div>
 
-                        <div class="carousel-item" role="group" aria-roledescription="etapa" aria-label="5 de 5: Validar">
+                        <div class="carousel-item" role="group" aria-roledescription="etapa" aria-label="6 de 6: Validar">
                             <div class="fase">
                                 <div>
-                                    <div class="numero">5</div>
+                                    <div class="numero">6</div>
                                     <h4>Validar</h4>
                                     <ul class="tags">
                                         <li class="tag">Prueba de usabilidad con 5 usuarios</li>
@@ -394,15 +412,6 @@
                         <img src="img/logo-micaela-pereira.webp" width="960" height="254" loading="lazy" alt="Micaela Pereira" />
                     </figcaption>
                 </figure>
-            </div>
-
-            <!-- Imágenes decorativas de los proyectos -->
-            <div class="flotantes" aria-hidden="true">
-                <img class="flotante img-celular-agenda" src="img/sobre-mi-celular-agenda.webp" width="213" height="314" loading="lazy" alt="" />
-                <img class="flotante img-celular-rowing" src="img/sobre-mi-celular-rowing.webp" width="228" height="379" loading="lazy" alt="" />
-                <img class="flotante img-mano" src="img/sobre-mi-mano-agenda.webp" width="600" height="567" loading="lazy" alt="" />
-                <img class="flotante img-laptop" src="img/sobre-mi-laptop-rowing.webp" width="386" height="289" loading="lazy" alt="" />
-                <img class="flotante img-escritorio" src="img/sobre-mi-escritorio-agenda.webp" width="300" height="450" loading="lazy" alt="" />
             </div>
         </section>
 

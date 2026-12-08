@@ -1,15 +1,16 @@
 // ============================================================
 // COLLAGE — Mis Proyectos
-// Foto Cyc Studio de fondo y 3 columnas escalonadas con la grilla de
-// Bootstrap (row + col-lg-4). Por columna: eyebrow, imagen, chip de
-// color y tags. Hasta tablet queda en una sola columna.
+// Foto Cyc Studio de fondo, que entra y sale del blanco, y 3
+// columnas escalonadas con la grilla de Bootstrap (row + col-lg-4).
+// Por columna: eyebrow, imagen, chip de color y tags. Hasta tablet
+// queda en una sola columna.
 // ============================================================
 
 @use "../utilities/variables" as *;
 @use "../utilities/mixins" as *;
 
 .collage {
-    @include foto-fondo("../img/fondo-cyc-studio.webp");
+    @include foto-fondo("../img/fondo-cyc-studio.webp", "ambos");
     padding: $space-section $space-side 100px;
 
     h2 {

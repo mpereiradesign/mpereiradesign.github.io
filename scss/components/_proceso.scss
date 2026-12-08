@@ -1,5 +1,5 @@
 // ============================================================
-// PROCESO — carrusel de 5 etapas de Agenda OM + visor de láminas
+// PROCESO — carrusel de 6 etapas de Agenda OM + visor de láminas
 // Usa el Carousel de Bootstrap (deslizar con el dedo y flechas del
 // teclado ya vienen incluidos) y el Modal de Bootstrap para ver
 // cada lámina en grande. El comportamiento extra está en
@@ -112,11 +112,10 @@
     grid-template-columns: 1fr 1fr;
     align-items: start;
     gap: 20px;
-
 }
 
-// Diseñar: el moodboard va arriba, del ancho de las dos láminas
-.lamina-moodboard {
+// Una sola lámina que ocupa el ancho de las dos (Moodboard)
+.lamina-ancha {
     grid-column: 1 / -1;
 }
 

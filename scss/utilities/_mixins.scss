@@ -31,10 +31,11 @@
 // --- Foto de fondo en su propia capa ---
 // La foto va en un ::before detrás del contenido, así los fundidos
 // (mask-image) afectan solo a la foto y nunca al texto.
-// $fundido: null    → foto sin fundidos (collage)
+// $fundido: null    → foto sin fundidos
 //           "abajo" → se funde a blanco abajo (hero)
 //           "arriba"→ aparece desde blanco arriba (Contacto)
-// En los dos últimos casos también se suaviza la esquina inferior derecha.
+//           "ambos" → aparece desde blanco arriba y se funde abajo (collage)
+// En "abajo" y "arriba" también se suaviza la esquina inferior derecha.
 @mixin foto-fondo($imagen, $fundido: null) {
     position: relative;
 
@@ -45,7 +46,12 @@
         z-index: 0;
         background: url($imagen) center / cover no-repeat;
 
-        @if $fundido {
+        @if $fundido == "ambos" {
+            $mascara: linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%);
+
+            -webkit-mask-image: $mascara;
+            mask-image: $mascara;
+        } @else if $fundido {
             $direccion: to top;
 
             @if $fundido == "abajo" {
