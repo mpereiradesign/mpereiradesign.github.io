@@ -1,0 +1,84 @@
+// ============================================================
+// PROYECTO — plantilla de Rowing Coffee, Agenda OM y MPereiraDesign
+// Orden: chip, título, tags, imágenes, texto, botones y
+// "↑ Volver a proyectos".
+// ============================================================
+
+@use "../utilities/variables" as *;
+@use "../utilities/mixins" as *;
+
+.proyecto {
+    h2 {
+        margin: 20px 0;
+    }
+
+    .tags {
+        margin-bottom: 48px;
+    }
+
+    .texto {
+        margin-top: 56px;
+    }
+}
+
+// --- Imágenes ---
+.img-principal {
+    width: 100%;
+    border-radius: $radius-img;
+}
+
+// Par de capturas debajo de la imagen principal (Rowing Coffee)
+.capturas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 20px;
+    margin-top: 20px;
+
+    img {
+        width: 100%;
+        border: 1px solid $color-hairline;
+        border-radius: $radius-img;
+    }
+
+    @include mq-max($bp-md-max) {
+        grid-template-columns: 1fr;
+    }
+}
+
+// Al pasar el mouse la imagen sube un poco, con sombra suave
+.lift {
+    transition: transform $transition-base, box-shadow $transition-base;
+
+    &:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 18px 40px rgba($color-ink, 0.14);
+    }
+}
+
+// Igual pero sin sombra: para celulares con bordes transparentes,
+// donde la sombra dibujaría un rectángulo alrededor
+.lift-soft {
+    transition: transform $transition-base;
+
+    &:hover {
+        transform: translateY(-6px);
+    }
+}
+
+// --- Botones del proyecto ---
+.acciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 32px;
+}
+
+.acciones-final {
+    margin-top: 56px;
+}
+
+.volver {
+    margin-top: 64px;
+}
