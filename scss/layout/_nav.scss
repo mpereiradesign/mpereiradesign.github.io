@@ -6,6 +6,7 @@
 // ============================================================
 
 @use "../utilities/variables" as *;
+@use "../utilities/mixins" as *;
 
 .menu {
     // Espacio entre links: se achica en celulares chicos para que
@@ -21,9 +22,15 @@
     --bs-nav-link-color: #{$color-ink};
     --bs-nav-link-hover-color: #{$color-ink};
     align-items: center;
-    justify-content: center;
+    // A la derecha, para equilibrar el hero alineado a la izquierda.
+    // En celular va centrado, como el bloque del hero.
+    justify-content: flex-end;
     gap: 0 var(--menu-gap);
     padding: 24px $space-side 0;
+
+    @include mq-max($bp-md-max) {
+        justify-content: center;
+    }
 
     .nav-link {
         letter-spacing: 0.02em;
@@ -42,7 +49,7 @@
         }
     }
 
-    // --- Punto medio entre los links (proyectos · sobre mí · servicios) ---
+    // --- Punto medio entre los links (proyectos · sobre mí) ---
     // Va en el espacio entre links, fuera del área clickeable, y el
     // "/ ''" hace que los lectores de pantalla no lo lean
     .nav-item + .nav-item:not(.idioma) {

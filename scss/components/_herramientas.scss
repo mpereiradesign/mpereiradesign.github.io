@@ -1,0 +1,49 @@
+// ============================================================
+// HERRAMIENTAS — dentro de Sobre Mí: título chico y la lista en
+// tags de color, sin niveles ni porcentajes
+// ============================================================
+
+@use "sass:list";
+@use "../utilities/variables" as *;
+@use "../utilities/mixins" as *;
+
+// Los colores de los botones, en este orden, uno por tag. Al sumar
+// una herramienta, la tag nueva sigue la secuencia sola.
+$colores-herramientas: durazno-claro lavanda lima menta;
+
+.herramientas {
+    margin-top: 40px;
+
+    h3 {
+        margin-bottom: 20px;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: $color-ink-muted;
+    }
+
+    .tags {
+        max-width: 520px;
+        margin-inline: auto;
+    }
+
+    .tag {
+        font-size: 12.5px;
+    }
+
+    // Fondo y texto de cada par; el borde toma el color del texto
+    $total: list.length($colores-herramientas);
+
+    @each $nombre, $fondo, $texto in $pares {
+        $posicion: list.index($colores-herramientas, $nombre);
+
+        @if $posicion {
+            .tag:nth-child(#{$total}n + #{$posicion}) {
+                border-color: $texto;
+                background-color: $fondo;
+                color: $texto;
+            }
+        }
+    }
+}

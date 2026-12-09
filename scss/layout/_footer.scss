@@ -1,8 +1,7 @@
 // ============================================================
 // FOOTER — Contacto
-// Pantalla completa con la foto del hero, que acá aparece desde
-// blanco arriba (el hero se funde a blanco abajo: es el mismo
-// recurso, espejado). Título, tres botones de color y el pie.
+// La foto White Room, que aparece desde blanco arriba. Título,
+// tres botones de color y el pie.
 // ============================================================
 
 @use "../utilities/variables" as *;
@@ -12,8 +11,7 @@
     @include foto-fondo("../img/fondo-white-room.webp", "arriba");
     display: flex;
     flex-direction: column;
-    min-height: 100vh;
-    min-height: 100svh;
+    min-height: 720px;
 }
 
 .contacto-inner {

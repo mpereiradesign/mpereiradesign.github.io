@@ -1,6 +1,6 @@
 // ============================================================
-// SOBRE MÍ — la cita firmada con el logo, centrada en un espacio
-// amplio y despejado
+// SOBRE MÍ — título grande, presentación breve, herramientas y la
+// cita firmada con el logo, centrados en un espacio despejado
 // ============================================================
 
 @use "../utilities/variables" as *;
@@ -17,21 +17,43 @@
     }
 }
 
-// --- Cita + firma ---
-.cita {
+// --- Título: "SOBRE MÍ" en mayúsculas, del tamaño de la pantalla ---
+.sobre-mi-titulo {
+    margin: 0 0 24px;
+    font-family: $font-display;
+    font-size: clamp(56px, 10vw, 128px);
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+// --- Presentación breve ---
+.sobre-mi-bio {
     margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: $color-text;
+    text-wrap: pretty;
+}
+
+// --- Cita + firma: más ancha que la columna de texto ---
+.cita {
+    // Sale de la columna de texto hacia los dos lados por igual
+    width: min(800px, 100vw - 2 * $space-side);
+    margin: 40px 0 0 50%;
+    translate: -50% 0;
 
     blockquote {
         margin: 0;
         font-family: $font-display;
-        font-size: clamp(22px, 3vw, 34px);
+        font-size: 20px;
         font-weight: 700;
-        line-height: 1.05;
+        line-height: 1.2;
         text-wrap: balance;
     }
 
     img {
-        width: clamp(100px, 9vw, 165px);
+        width: 130px;
         margin: 32px auto 0;
     }
 }

@@ -23,8 +23,8 @@ Resultados de Lighthouse en celular:
 
 ## Proyectos
 
-- **Rowing Coffee:** sitio web de una cafetería de especialidad ficticia, proyecto final del curso de Desarrollo Web. [Ver sitio](https://mpereiradesign.github.io/rowing-coffee/) · [Ver código](https://github.com/mpereiradesign/rowing-coffee)
 - **Agenda OM:** app mobile para reservar experiencias de bienestar, diseñada de la investigación al prototipo. [Ver caso en Behance](https://www.behance.net/gallery/215972661/Agenda-OM-Mobile-App-Diseno-UX-UI-Coderhouse)
+- **Rowing Coffee:** sitio web de una cafetería de especialidad ficticia (proyecto académico), mi proyecto final del curso de Desarrollo Web. [Ver sitio](https://mpereiradesign.github.io/rowing-coffee/) · [Ver código](https://github.com/mpereiradesign/rowing-coffee)
 - **MPereiraDesign:** este sitio.
 
 ## Stack
@@ -45,7 +45,7 @@ scss/               estilos fuente (main.scss + partials)
   layout/           menú, hero, secciones y footer
   components/       botones, collage, proyectos, carrusel, etc.
 styles/styles.css   CSS compilado (lo genera Sass)
-scripts/            JavaScript propio
+scripts/            JavaScript del carrusel, las animaciones y el botón volver arriba
 img/                imágenes optimizadas
 ```
 

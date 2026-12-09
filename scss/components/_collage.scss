@@ -28,19 +28,21 @@
 }
 
 // --- Escalonado: la columna del medio baja más, la derecha un poco ---
+// Depende de la posición, no del proyecto: si cambia el orden, el
+// escalonado se mantiene sin tocar el CSS.
 // Bootstrap ya le da a cada columna un margin-top igual al gutter
 // vertical (--bs-gutter-y); el escalón se suma a ese margen.
-.escalon-alto {
+.collage-col:nth-child(2) {
     margin-top: calc(var(--bs-gutter-y) + 210px);
 }
 
-.escalon-bajo {
+.collage-col:nth-child(3) {
     margin-top: calc(var(--bs-gutter-y) + 65px);
 }
 
 @include mq-max($bp-lg-max) {
-    .escalon-alto,
-    .escalon-bajo {
+    .collage-col:nth-child(2),
+    .collage-col:nth-child(3) {
         margin-top: var(--bs-gutter-y);
     }
 }
