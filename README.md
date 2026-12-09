@@ -1,6 +1,6 @@
 # MPereiraDesign
 
-Portfolio de **Micaela Pereira**, UI/UX Designer & Front-End Developer. Un sitio de una sola página con mis proyectos, quién soy, qué ofrezco y cómo contactarme.
+Portfolio de **Micaela Pereira**, Diseñadora UX/UI & Web. Un sitio de una sola página con mis proyectos, quién soy, qué ofrezco y cómo contactarme.
 
 ![El sitio en una laptop y dos celulares: el inicio, la sección Mis Proyectos y la sección de contacto](img/mpereira-portada-1040.webp)
 
@@ -23,7 +23,7 @@ Resultados de Lighthouse en celular:
 
 ## Proyectos
 
-- **Rowing Coffee:** sitio web de una cafetería de especialidad ficticia, proyecto final del curso de Desarrollo Web. [Ver sitio](https://micaelapereira.github.io/rowing-coffee/) · [Ver código](https://github.com/micaelapereira/rowing-coffee)
+- **Rowing Coffee:** sitio web de una cafetería de especialidad ficticia, proyecto final del curso de Desarrollo Web. [Ver sitio](https://mpereiradesign.github.io/rowing-coffee/) · [Ver código](https://github.com/mpereiradesign/rowing-coffee)
 - **Agenda OM:** app mobile para reservar experiencias de bienestar, diseñada de la investigación al prototipo. [Ver caso en Behance](https://www.behance.net/gallery/215972661/Agenda-OM-Mobile-App-Diseno-UX-UI-Coderhouse)
 - **MPereiraDesign:** este sitio.
 
