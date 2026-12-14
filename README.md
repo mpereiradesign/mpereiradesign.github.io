@@ -21,7 +21,7 @@ Resultados de Lighthouse en celular:
 
 | Rendimiento | Accesibilidad | Buenas prácticas | SEO |
 |:---:|:---:|:---:|:---:|
-| 91 | 100 | 100 | 100 |
+| 97 | 96 | 100 | 100 |
 
 ## Proyectos
 
