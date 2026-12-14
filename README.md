@@ -2,6 +2,8 @@
 
 Portfolio de **Micaela Pereira**, Diseñadora UX/UI & Web. Un sitio de una sola página con mis proyectos, quién soy, qué ofrezco y cómo contactarme.
 
+**Ver el sitio:** [mpereiradesign.ar](https://mpereiradesign.ar)
+
 ![El sitio en una laptop y dos celulares: el inicio, la sección Mis Proyectos y la sección de contacto](img/mpereira-portada-1040.webp)
 
 ## Qué tiene
