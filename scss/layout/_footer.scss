@@ -25,6 +25,13 @@
     text-align: center;
 }
 
+// --- Título: "¿HABLAMOS?" con letras hundidas ---
+.contacto h2 {
+    font-size: clamp(30px, 9vw, 60px);
+    line-height: 0.92;
+    text-transform: uppercase;
+}
+
 // --- Botones apilados: mail, Behance, LinkedIn ---
 .contacto-links {
     display: flex;

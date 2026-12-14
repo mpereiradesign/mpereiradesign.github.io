@@ -23,6 +23,27 @@ h4 {
     text-wrap: balance;
 }
 
+// --- Letras hundidas: títulos que parecen grabados en el papel ---
+// La letra se pinta con el color del borde (background-clip: text) y
+// encima va una sombra del color de la letra, corrida 2px hacia abajo.
+// Arriba de cada letra queda a la vista una franja más oscura, que se
+// lee como el borde del corte. Si el navegador no puede recortar el
+// fondo con la forma de la letra, el título se ve oscuro y legible.
+.titulo-hundido {
+    font-family: $font-hundida;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: $color-ink;
+
+    @supports ((background-clip: text) or (-webkit-background-clip: text)) {
+        color: transparent;
+        background-color: $color-hundido-borde;
+        -webkit-background-clip: text;
+        background-clip: text;
+        text-shadow: 0 2px 2px $color-hundido;
+    }
+}
+
 // --- Categoría sobre las imágenes del collage ---
 .eyebrow {
     margin: 0 0 14px;

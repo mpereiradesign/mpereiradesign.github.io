@@ -39,11 +39,23 @@
     list-style: none;
 }
 
-// Fila más angosta: las 8 tags de Agenda OM se reparten en dos filas
-// parejas de 4, en lugar de dejar una sola en la segunda línea
-.tags-angostas {
-    max-width: 400px;
-    margin-inline: auto;
+// Una sola fila: las 8 tags de Agenda OM entran juntas. La fila sale
+// de la columna de texto hacia los dos lados por igual
+.tags-una-fila {
+    flex-wrap: nowrap;
+    width: max-content;
+    margin-left: 50%;
+    translate: -50% 0;
+
+    // En tablet y celular no entran: se reparten en dos filas parejas
+    // de 4, en lugar de dejar una sola en la segunda línea
+    @include mq-max($bp-lg-max) {
+        flex-wrap: wrap;
+        width: auto;
+        max-width: 400px;
+        margin-inline: auto;
+        translate: none;
+    }
 
     // En celular, un poco menos de aire para que entren 4 por fila
     @include mq-max($bp-md-max) {

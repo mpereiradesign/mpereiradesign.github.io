@@ -34,8 +34,7 @@
     }
 }
 
-// Logo, subtítulo y bajada comparten el mismo borde izquierdo. El
-// archivo del logo está recortado, así que su borde izquierdo es la "M".
+// Título, subtítulo y bajada comparten el mismo borde izquierdo
 .hero-id {
     display: flex;
     flex-direction: column;
@@ -51,24 +50,15 @@
     gap: 12px;
 }
 
-.hero-logo {
-    margin: 0 0 20px;
-    line-height: 0;
+// --- "MPEREIRA DESIGN" con letras hundidas, en dos líneas ---
+.hero-titulo {
+    margin: 0 0 36px;
+    font-size: clamp(44px, 13.5vw, 128px);
+    line-height: 0.88;
+    text-transform: uppercase;
 
-    img {
-        width: clamp(220px, 34vw, 480px);
-    }
-
-    // En celular el logo mide lo mismo que el subtítulo. width: 0 hace
-    // que el logo no cuente al calcular el ancho del bloque (lo define el
-    // subtítulo), y min-width: 100% lo estira hasta ese ancho.
     @include mq-max($bp-md-max) {
-        width: 0;
-        min-width: 100%;
-
-        img {
-            width: 100%;
-        }
+        margin-bottom: 20px;
     }
 }
 

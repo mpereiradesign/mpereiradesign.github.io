@@ -8,8 +8,14 @@
 @use "../utilities/mixins" as *;
 
 .proyecto {
+    // El título sale de la columna de texto hacia los dos lados por
+    // igual, para que entre en dos líneas
     h2 {
-        margin: 20px 0;
+        width: min(960px, 100vw - 2 * $space-side);
+        margin: 20px 0 20px 50%;
+        translate: -50% 0;
+        font-size: clamp(26px, 4.5vw, 48px);
+        line-height: 1.2;
     }
 
     .tags {

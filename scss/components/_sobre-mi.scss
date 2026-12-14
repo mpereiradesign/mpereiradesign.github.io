@@ -1,6 +1,6 @@
 // ============================================================
 // SOBRE MÍ — título grande, presentación breve, herramientas y la
-// cita firmada con el logo, centrados en un espacio despejado
+// cita firmada con "MPEREIRA DESIGN", centrados en un espacio despejado
 // ============================================================
 
 @use "../utilities/variables" as *;
@@ -20,10 +20,8 @@
 // --- Título: "SOBRE MÍ" en mayúsculas, del tamaño de la pantalla ---
 .sobre-mi-titulo {
     margin: 0 0 24px;
-    font-family: $font-display;
-    font-size: clamp(56px, 10vw, 128px);
-    font-weight: 700;
-    line-height: 1;
+    font-size: clamp(44px, 13vw, 104px);
+    line-height: 0.92;
     text-transform: uppercase;
 }
 
@@ -52,8 +50,22 @@
         text-wrap: balance;
     }
 
-    img {
-        width: 130px;
+    // Firma: "MPEREIRA DESIGN" chiquito, con letras hundidas. Las dos
+    // líneas van alineadas a la izquierda, como en la marca, y el bloque
+    // se centra debajo de la cita
+    figcaption {
+        width: fit-content;
         margin: 32px auto 0;
+        text-align: left;
+        font-size: 22px;
+        line-height: 0.88;
+        text-transform: uppercase;
+
+        // Con letras chicas el corte se achica a 1px y se oscurece un
+        // poco, para que las letras no se empasten
+        @supports ((background-clip: text) or (-webkit-background-clip: text)) {
+            background-color: $color-hundido-borde-chico;
+            text-shadow: 0 1px 1px $color-hundido;
+        }
     }
 }

@@ -42,8 +42,9 @@
     @include boton-par(transparent, $color-ink, $color-ink);
 }
 
-// --- Contacto: más grandes, a todo el ancho de su columna y con un
-// borde de 2px del color del texto (así se recortan sobre la foto) ---
+// --- Con borde: más grandes y con un borde de 2px del color del texto.
+// Los usan el hero ("Ver Proyectos", "Contacto") y la sección Contacto ---
+.btn-borde,
 .btn-contacto {
     --bs-btn-padding-x: 26px;
     --bs-btn-padding-y: 13px;  // 2px menos por el borde: el tamaño no cambia
@@ -52,6 +53,10 @@
     --bs-btn-border-color: var(--bs-btn-color);
     --bs-btn-hover-border-color: var(--bs-btn-color);
     --bs-btn-active-border-color: var(--bs-btn-color);
+}
+
+// Los de la sección Contacto, además, ocupan todo el ancho de su columna
+.btn-contacto {
     display: block;
 }
 
