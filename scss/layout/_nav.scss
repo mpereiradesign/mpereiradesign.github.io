@@ -71,7 +71,8 @@
 
 // --- Cambio de idioma: discreto, como texto del menú ---
 // Cada opción es un link a la otra página (/ y /en/). El idioma
-// actual va en negro y subrayado; el otro, en gris claro.
+// actual va en negro y subrayado; el otro, en gris más claro, con
+// contraste suficiente para leerse bien (5:1 sobre blanco).
 .idioma {
     display: flex;
     align-items: center;
@@ -87,7 +88,7 @@
         letter-spacing: 0.02em;
         color: $color-ink-muted;
         text-decoration: none;
-        opacity: 0.55;
+        opacity: 0.8;
 
         &:hover {
             opacity: 1;
