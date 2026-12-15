@@ -36,10 +36,14 @@
 
 // --- Cita + firma: más ancha que la columna de texto ---
 .cita {
-    // Sale de la columna de texto hacia los dos lados por igual
-    width: min(800px, 100vw - 2 * $space-side);
-    margin: 40px 0 0 50%;
-    translate: -50% 0;
+    // Sale de la columna de texto hacia los dos lados por igual. Se
+    // centra con el margen y no corriéndola (translate), porque correrla
+    // la vuelve una capa aparte y el iPhone le dibujaba un cuadradito
+    // negro en la esquina
+    $ancho-cita: min(800px, 100vw - 2 * $space-side);
+
+    width: $ancho-cita;
+    margin: 40px 0 0 calc((100% - #{$ancho-cita}) / 2);
 
     blockquote {
         margin: 0;
@@ -62,8 +66,6 @@
         text-transform: uppercase;
 
         // Con letras chicas el corte es más fino, para que no se empasten
-        @supports ((background-clip: text) or (-webkit-background-clip: text)) {
-            filter: url("#hundido-chico");
-        }
+        filter: url("#hundido-chico");
     }
 }

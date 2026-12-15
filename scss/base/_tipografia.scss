@@ -25,37 +25,30 @@ h4 {
 }
 
 // --- Letras hundidas: títulos que parecen grabados en el papel ---
-// La letra se rellena con el mismo papel del fondo (background-clip: text)
-// y un filtro SVG, que está al principio del HTML, le agrega una sombra
-// interior: oscura en el borde de arriba del corte y más clara hacia
-// adentro. Debajo de cada letra queda un borde de luz, como el labio
-// del corte. Hay tres tamaños de filtro, según el tamaño de la letra:
-// este es el mediano. Si el navegador no puede recortar el fondo con la
-// forma de la letra, el título se ve oscuro y legible.
+// La letra es de un color apenas más oscuro que el papel y un filtro SVG,
+// que está al principio del HTML, le agrega una sombra interior: oscura
+// en el borde de arriba del corte y más clara hacia adentro. Debajo de
+// cada letra queda un borde de luz, como el labio del corte. Hay tres
+// tamaños de filtro, según el tamaño de la letra: este es el mediano.
 .titulo-hundido {
     font-family: $font-hundida;
     font-weight: 500;
     letter-spacing: -0.01em;
-    color: $color-ink;
-
-    @supports ((background-clip: text) or (-webkit-background-clip: text)) {
-        color: transparent;
-        background: $color-papel url("../img/papel.webp") 0 0 / 512px 512px repeat;
-        -webkit-background-clip: text;
-        background-clip: text;
-        filter: url("#hundido-mediano");
-    }
+    color: $color-hundido;
+    filter: url("#hundido-mediano");
+    // Cada título se dibuja en su propia capa. Sin esto, el iPhone deja
+    // un cuadradito negro en la esquina de la capa donde está el título
+    // (pasa cuando hay filtro y el fondo es una imagen)
+    transform: translateZ(0);
 }
 
 // Títulos grandes (el del inicio y "Sobre mí"): sombra más profunda.
 // En pantallas chicas la letra se achica y vuelve a la mediana.
 .titulo-hundido--grande {
-    @supports ((background-clip: text) or (-webkit-background-clip: text)) {
-        filter: url("#hundido-grande");
+    filter: url("#hundido-grande");
 
-        @include mq-max($bp-md-max) {
-            filter: url("#hundido-mediano");
-        }
+    @include mq-max($bp-md-max) {
+        filter: url("#hundido-mediano");
     }
 }
 

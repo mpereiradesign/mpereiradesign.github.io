@@ -38,31 +38,28 @@
     <!-- Filtros de las letras hundidas: una sombra interior que se aclara
          hacia adentro y un borde de luz debajo de cada letra. Hay tres
          tamaños, porque la sombra tiene que acompañar el tamaño de la letra -->
-    <svg class="filtros-svg" aria-hidden="true" focusable="false">
+    <svg class="filtros-svg" width="0" height="0" aria-hidden="true" focusable="false">
         <!-- Para títulos grandes (más de 90px) -->
         <filter id="hundido-grande" x="-2%" y="-5%" width="104%" height="115%" color-interpolation-filters="sRGB">
-            <!-- Todo lo que está fuera de la letra, para proyectar sombra hacia adentro -->
-            <feComponentTransfer in="SourceAlpha" result="afuera">
-                <feFuncA type="table" tableValues="1 0" />
-            </feComponentTransfer>
-            <!-- Borde de arriba del corte: marcado y corto -->
-            <feOffset in="afuera" dy="2" result="afuera-1" />
-            <feGaussianBlur in="afuera-1" stdDeviation="1" result="afuera-1b" />
+            <!-- Borde de arriba del corte: la letra corrida hacia abajo y
+                 desenfocada; lo que queda de la letra sin cubrir es la sombra -->
+            <feOffset in="SourceAlpha" dy="2" result="corrida-1" />
+            <feGaussianBlur in="corrida-1" stdDeviation="1" result="corrida-1b" />
+            <feComposite in="SourceAlpha" in2="corrida-1b" operator="out" result="forma-borde" />
             <feFlood flood-color="#2A2825" flood-opacity="0.5" />
-            <feComposite in2="afuera-1b" operator="in" />
-            <feComposite in2="SourceAlpha" operator="in" result="sombra-borde" />
-            <!-- Profundidad: suave y más larga -->
-            <feOffset in="afuera" dy="6" result="afuera-2" />
-            <feGaussianBlur in="afuera-2" stdDeviation="4" result="afuera-2b" />
+            <feComposite in2="forma-borde" operator="in" result="sombra-borde" />
+            <!-- Profundidad: lo mismo, más suave y más largo -->
+            <feOffset in="SourceAlpha" dy="6" result="corrida-2" />
+            <feGaussianBlur in="corrida-2" stdDeviation="4" result="corrida-2b" />
+            <feComposite in="SourceAlpha" in2="corrida-2b" operator="out" result="forma-fondo" />
             <feFlood flood-color="#2A2825" flood-opacity="0.14" />
-            <feComposite in2="afuera-2b" operator="in" />
-            <feComposite in2="SourceAlpha" operator="in" result="sombra-fondo" />
+            <feComposite in2="forma-fondo" operator="in" result="sombra-fondo" />
             <!-- Labio de abajo, donde le da la luz: solo por fuera de la letra -->
-            <feOffset in="SourceAlpha" dy="1.2" />
-            <feGaussianBlur stdDeviation="0.3" result="luz-forma" />
+            <feOffset in="SourceAlpha" dy="1.2" result="corrida-3" />
+            <feGaussianBlur in="corrida-3" stdDeviation="0.3" result="corrida-3b" />
+            <feComposite in="corrida-3b" in2="SourceAlpha" operator="out" result="forma-luz" />
             <feFlood flood-color="#FFFFFF" />
-            <feComposite in2="luz-forma" operator="in" />
-            <feComposite in2="SourceAlpha" operator="out" result="luz" />
+            <feComposite in2="forma-luz" operator="in" result="luz" />
             <feMerge>
                 <feMergeNode in="luz" />
                 <feMergeNode in="SourceGraphic" />
@@ -72,28 +69,25 @@
         </filter>
         <!-- Para títulos medianos (40 a 90px) -->
         <filter id="hundido-mediano" x="-2%" y="-5%" width="104%" height="115%" color-interpolation-filters="sRGB">
-            <!-- Todo lo que está fuera de la letra, para proyectar sombra hacia adentro -->
-            <feComponentTransfer in="SourceAlpha" result="afuera">
-                <feFuncA type="table" tableValues="1 0" />
-            </feComponentTransfer>
-            <!-- Borde de arriba del corte: marcado y corto -->
-            <feOffset in="afuera" dy="1.2" result="afuera-1" />
-            <feGaussianBlur in="afuera-1" stdDeviation="0.6" result="afuera-1b" />
+            <!-- Borde de arriba del corte: la letra corrida hacia abajo y
+                 desenfocada; lo que queda de la letra sin cubrir es la sombra -->
+            <feOffset in="SourceAlpha" dy="1.2" result="corrida-1" />
+            <feGaussianBlur in="corrida-1" stdDeviation="0.6" result="corrida-1b" />
+            <feComposite in="SourceAlpha" in2="corrida-1b" operator="out" result="forma-borde" />
             <feFlood flood-color="#2A2825" flood-opacity="0.5" />
-            <feComposite in2="afuera-1b" operator="in" />
-            <feComposite in2="SourceAlpha" operator="in" result="sombra-borde" />
-            <!-- Profundidad: suave y más larga -->
-            <feOffset in="afuera" dy="2.5" result="afuera-2" />
-            <feGaussianBlur in="afuera-2" stdDeviation="1.5" result="afuera-2b" />
+            <feComposite in2="forma-borde" operator="in" result="sombra-borde" />
+            <!-- Profundidad: lo mismo, más suave y más largo -->
+            <feOffset in="SourceAlpha" dy="2.5" result="corrida-2" />
+            <feGaussianBlur in="corrida-2" stdDeviation="1.5" result="corrida-2b" />
+            <feComposite in="SourceAlpha" in2="corrida-2b" operator="out" result="forma-fondo" />
             <feFlood flood-color="#2A2825" flood-opacity="0.1" />
-            <feComposite in2="afuera-2b" operator="in" />
-            <feComposite in2="SourceAlpha" operator="in" result="sombra-fondo" />
+            <feComposite in2="forma-fondo" operator="in" result="sombra-fondo" />
             <!-- Labio de abajo, donde le da la luz: solo por fuera de la letra -->
-            <feOffset in="SourceAlpha" dy="0.8" />
-            <feGaussianBlur stdDeviation="0.25" result="luz-forma" />
+            <feOffset in="SourceAlpha" dy="0.8" result="corrida-3" />
+            <feGaussianBlur in="corrida-3" stdDeviation="0.25" result="corrida-3b" />
+            <feComposite in="corrida-3b" in2="SourceAlpha" operator="out" result="forma-luz" />
             <feFlood flood-color="#FFFFFF" />
-            <feComposite in2="luz-forma" operator="in" />
-            <feComposite in2="SourceAlpha" operator="out" result="luz" />
+            <feComposite in2="forma-luz" operator="in" result="luz" />
             <feMerge>
                 <feMergeNode in="luz" />
                 <feMergeNode in="SourceGraphic" />
@@ -103,28 +97,25 @@
         </filter>
         <!-- Para letras chicas, como la firma de Sobre mí -->
         <filter id="hundido-chico" x="-2%" y="-5%" width="104%" height="115%" color-interpolation-filters="sRGB">
-            <!-- Todo lo que está fuera de la letra, para proyectar sombra hacia adentro -->
-            <feComponentTransfer in="SourceAlpha" result="afuera">
-                <feFuncA type="table" tableValues="1 0" />
-            </feComponentTransfer>
-            <!-- Borde de arriba del corte: marcado y corto -->
-            <feOffset in="afuera" dy="0.8" result="afuera-1" />
-            <feGaussianBlur in="afuera-1" stdDeviation="0.4" result="afuera-1b" />
+            <!-- Borde de arriba del corte: la letra corrida hacia abajo y
+                 desenfocada; lo que queda de la letra sin cubrir es la sombra -->
+            <feOffset in="SourceAlpha" dy="0.8" result="corrida-1" />
+            <feGaussianBlur in="corrida-1" stdDeviation="0.4" result="corrida-1b" />
+            <feComposite in="SourceAlpha" in2="corrida-1b" operator="out" result="forma-borde" />
             <feFlood flood-color="#2A2825" flood-opacity="0.55" />
-            <feComposite in2="afuera-1b" operator="in" />
-            <feComposite in2="SourceAlpha" operator="in" result="sombra-borde" />
-            <!-- Profundidad: suave y más larga -->
-            <feOffset in="afuera" dy="1.5" result="afuera-2" />
-            <feGaussianBlur in="afuera-2" stdDeviation="0.8" result="afuera-2b" />
+            <feComposite in2="forma-borde" operator="in" result="sombra-borde" />
+            <!-- Profundidad: lo mismo, más suave y más largo -->
+            <feOffset in="SourceAlpha" dy="1.5" result="corrida-2" />
+            <feGaussianBlur in="corrida-2" stdDeviation="0.8" result="corrida-2b" />
+            <feComposite in="SourceAlpha" in2="corrida-2b" operator="out" result="forma-fondo" />
             <feFlood flood-color="#2A2825" flood-opacity="0.08" />
-            <feComposite in2="afuera-2b" operator="in" />
-            <feComposite in2="SourceAlpha" operator="in" result="sombra-fondo" />
+            <feComposite in2="forma-fondo" operator="in" result="sombra-fondo" />
             <!-- Labio de abajo, donde le da la luz: solo por fuera de la letra -->
-            <feOffset in="SourceAlpha" dy="0.6" />
-            <feGaussianBlur stdDeviation="0.2" result="luz-forma" />
+            <feOffset in="SourceAlpha" dy="0.6" result="corrida-3" />
+            <feGaussianBlur in="corrida-3" stdDeviation="0.2" result="corrida-3b" />
+            <feComposite in="corrida-3b" in2="SourceAlpha" operator="out" result="forma-luz" />
             <feFlood flood-color="#FFFFFF" />
-            <feComposite in2="luz-forma" operator="in" />
-            <feComposite in2="SourceAlpha" operator="out" result="luz" />
+            <feComposite in2="forma-luz" operator="in" result="luz" />
             <feMerge>
                 <feMergeNode in="luz" />
                 <feMergeNode in="SourceGraphic" />
