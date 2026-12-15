@@ -5,6 +5,7 @@
 // ============================================================
 
 @use "../utilities/variables" as *;
+@use "../utilities/mixins" as *;
 
 h1,
 h2,
@@ -24,11 +25,13 @@ h4 {
 }
 
 // --- Letras hundidas: títulos que parecen grabados en el papel ---
-// La letra se pinta con el color del borde (background-clip: text) y
-// encima va una sombra del color de la letra, corrida 2px hacia abajo.
-// Arriba de cada letra queda a la vista una franja más oscura, que se
-// lee como el borde del corte. Si el navegador no puede recortar el
-// fondo con la forma de la letra, el título se ve oscuro y legible.
+// La letra se rellena con el mismo papel del fondo (background-clip: text)
+// y un filtro SVG, que está al principio del HTML, le agrega una sombra
+// interior: oscura en el borde de arriba del corte y más clara hacia
+// adentro. Debajo de cada letra queda un borde de luz, como el labio
+// del corte. Hay tres tamaños de filtro, según el tamaño de la letra:
+// este es el mediano. Si el navegador no puede recortar el fondo con la
+// forma de la letra, el título se ve oscuro y legible.
 .titulo-hundido {
     font-family: $font-hundida;
     font-weight: 500;
@@ -37,10 +40,22 @@ h4 {
 
     @supports ((background-clip: text) or (-webkit-background-clip: text)) {
         color: transparent;
-        background-color: $color-hundido-borde;
+        background: $color-papel url("../img/papel.webp") 0 0 / 512px 512px repeat;
         -webkit-background-clip: text;
         background-clip: text;
-        text-shadow: 0 2px 2px $color-hundido;
+        filter: url("#hundido-mediano");
+    }
+}
+
+// Títulos grandes (el del inicio y "Sobre mí"): sombra más profunda.
+// En pantallas chicas la letra se achica y vuelve a la mediana.
+.titulo-hundido--grande {
+    @supports ((background-clip: text) or (-webkit-background-clip: text)) {
+        filter: url("#hundido-grande");
+
+        @include mq-max($bp-md-max) {
+            filter: url("#hundido-mediano");
+        }
     }
 }
 
@@ -68,4 +83,12 @@ h4 {
     font-size: 16px;
     line-height: 1.7;
     color: $color-text;
+}
+
+// El SVG que guarda los filtros no ocupa lugar
+.filtros-svg {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
 }

@@ -11,10 +11,13 @@
 :root {
     --bs-body-font-family: #{$font-body};
     --bs-body-color: #{$color-ink};
-    --bs-body-bg: #{$color-white};
+    --bs-body-bg: #{$color-papel};
 }
 
+// Fondo de papel: una textura de grano fino que se repite sin cortes
 body {
+    background: $color-papel url("../img/papel.webp") repeat;
+    background-size: 512px 512px;
     -webkit-font-smoothing: antialiased;
 }
 

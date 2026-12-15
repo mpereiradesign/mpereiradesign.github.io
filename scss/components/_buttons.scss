@@ -60,12 +60,12 @@
     display: block;
 }
 
-// --- Volver: blanco, el borde aparece al pasar el mouse ("↑ Volver a proyectos") ---
+// --- Volver: color papel, el borde aparece al pasar el mouse ("↑ Volver a proyectos") ---
 .btn-volver {
     --bs-btn-padding-x: 20px;
     --bs-btn-padding-y: 10px;
     --bs-btn-font-size: 13px;
-    @include boton-par($color-white, $color-ink, transparent);
+    @include boton-par($color-papel, $color-ink, transparent);
     --bs-btn-hover-border-color: #{$color-ink};
 
     &:hover {

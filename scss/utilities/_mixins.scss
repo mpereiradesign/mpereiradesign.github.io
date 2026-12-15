@@ -32,9 +32,9 @@
 // La foto va en un ::before detrás del contenido, así los fundidos
 // (mask-image) afectan solo a la foto y nunca al texto.
 // $fundido: null    → foto sin fundidos
-//           "abajo" → se funde a blanco abajo (hero)
-//           "arriba"→ aparece desde blanco arriba (Contacto)
-//           "ambos" → aparece desde blanco arriba y se funde abajo (collage)
+//           "abajo" → se funde con el papel abajo (hero)
+//           "arriba"→ aparece desde el papel arriba (Contacto)
+//           "ambos" → aparece desde el papel arriba y se funde abajo (collage)
 // En "abajo" y "arriba" también se suaviza la esquina inferior derecha.
 @mixin foto-fondo($imagen, $fundido: null) {
     position: relative;
@@ -44,7 +44,10 @@
         position: absolute;
         inset: 0;
         z-index: 0;
-        background: url($imagen) center / cover no-repeat;
+        // La foto lleva encima el mismo papel del fondo (multiplicado),
+        // para que no se vea como una franja lisa sobre la textura
+        background: url("../img/papel.webp") 0 0 / 512px 512px repeat, url($imagen) center / cover no-repeat;
+        background-blend-mode: multiply;
 
         @if $fundido == "ambos" {
             $mascara: linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%);

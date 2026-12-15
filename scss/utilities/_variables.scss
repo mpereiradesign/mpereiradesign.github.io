@@ -1,6 +1,6 @@
 // ============================================================
 // VARIABLES — MPereiraDesign
-// Base monocroma (blanco + casi negro). El color aparece solo en
+// Base monocroma (papel blanco + casi negro). El color aparece solo en
 // los botones y chips, siempre en pares fondo/texto.
 // ============================================================
 
@@ -10,6 +10,7 @@ $color-ink-muted: #4f4a43;  // eyebrows, pies de foto, footer
 $color-text: #2a2825;       // párrafos
 $color-hairline: #ddd7c9;   // líneas divisorias y borde de capturas
 $color-white: #fff;
+$color-papel: #F9F7F3;      // fondo de la página: papel blanco cálido (img/papel.webp)
 
 // --- Paleta de los botones ---
 $color-verde: #174418;
@@ -21,11 +22,6 @@ $color-durazno-claro: #FFE4D6;
 $color-naranja-oscuro: #CC2500;
 $color-menta: #E0FAEB;
 $color-ciruela: #572551;
-
-// --- Letras hundidas: la letra y el borde de arriba del corte ---
-$color-hundido: #F5F4F2;
-$color-hundido-borde: #B9B6B1;
-$color-hundido-borde-chico: #A8A6A2; // más oscuro, para letras chicas
 
 // --- Pares de botones y chips: nombre, fondo, texto ---
 // Se recorren con @each para generar .btn-lima, .chip-lima, etc.

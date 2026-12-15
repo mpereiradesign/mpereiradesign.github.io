@@ -34,6 +34,104 @@
     <link rel="stylesheet" href="styles/styles.css" />
 </head>
 <body>
+    <!-- Filtros de las letras hundidas: una sombra interior que se aclara
+         hacia adentro y un borde de luz debajo de cada letra. Hay tres
+         tamaños, porque la sombra tiene que acompañar el tamaño de la letra -->
+    <svg class="filtros-svg" aria-hidden="true" focusable="false">
+        <!-- Para títulos grandes (más de 90px) -->
+        <filter id="hundido-grande" x="-2%" y="-5%" width="104%" height="115%" color-interpolation-filters="sRGB">
+            <!-- Todo lo que está fuera de la letra, para proyectar sombra hacia adentro -->
+            <feComponentTransfer in="SourceAlpha" result="afuera">
+                <feFuncA type="table" tableValues="1 0" />
+            </feComponentTransfer>
+            <!-- Borde de arriba del corte: marcado y corto -->
+            <feOffset in="afuera" dy="2" result="afuera-1" />
+            <feGaussianBlur in="afuera-1" stdDeviation="1" result="afuera-1b" />
+            <feFlood flood-color="#2A2825" flood-opacity="0.5" />
+            <feComposite in2="afuera-1b" operator="in" />
+            <feComposite in2="SourceAlpha" operator="in" result="sombra-borde" />
+            <!-- Profundidad: suave y más larga -->
+            <feOffset in="afuera" dy="6" result="afuera-2" />
+            <feGaussianBlur in="afuera-2" stdDeviation="4" result="afuera-2b" />
+            <feFlood flood-color="#2A2825" flood-opacity="0.14" />
+            <feComposite in2="afuera-2b" operator="in" />
+            <feComposite in2="SourceAlpha" operator="in" result="sombra-fondo" />
+            <!-- Labio de abajo, donde le da la luz: solo por fuera de la letra -->
+            <feOffset in="SourceAlpha" dy="1.2" />
+            <feGaussianBlur stdDeviation="0.3" result="luz-forma" />
+            <feFlood flood-color="#FFFFFF" />
+            <feComposite in2="luz-forma" operator="in" />
+            <feComposite in2="SourceAlpha" operator="out" result="luz" />
+            <feMerge>
+                <feMergeNode in="luz" />
+                <feMergeNode in="SourceGraphic" />
+                <feMergeNode in="sombra-fondo" />
+                <feMergeNode in="sombra-borde" />
+            </feMerge>
+        </filter>
+        <!-- Para títulos medianos (40 a 90px) -->
+        <filter id="hundido-mediano" x="-2%" y="-5%" width="104%" height="115%" color-interpolation-filters="sRGB">
+            <!-- Todo lo que está fuera de la letra, para proyectar sombra hacia adentro -->
+            <feComponentTransfer in="SourceAlpha" result="afuera">
+                <feFuncA type="table" tableValues="1 0" />
+            </feComponentTransfer>
+            <!-- Borde de arriba del corte: marcado y corto -->
+            <feOffset in="afuera" dy="1.2" result="afuera-1" />
+            <feGaussianBlur in="afuera-1" stdDeviation="0.6" result="afuera-1b" />
+            <feFlood flood-color="#2A2825" flood-opacity="0.5" />
+            <feComposite in2="afuera-1b" operator="in" />
+            <feComposite in2="SourceAlpha" operator="in" result="sombra-borde" />
+            <!-- Profundidad: suave y más larga -->
+            <feOffset in="afuera" dy="2.5" result="afuera-2" />
+            <feGaussianBlur in="afuera-2" stdDeviation="1.5" result="afuera-2b" />
+            <feFlood flood-color="#2A2825" flood-opacity="0.1" />
+            <feComposite in2="afuera-2b" operator="in" />
+            <feComposite in2="SourceAlpha" operator="in" result="sombra-fondo" />
+            <!-- Labio de abajo, donde le da la luz: solo por fuera de la letra -->
+            <feOffset in="SourceAlpha" dy="0.8" />
+            <feGaussianBlur stdDeviation="0.25" result="luz-forma" />
+            <feFlood flood-color="#FFFFFF" />
+            <feComposite in2="luz-forma" operator="in" />
+            <feComposite in2="SourceAlpha" operator="out" result="luz" />
+            <feMerge>
+                <feMergeNode in="luz" />
+                <feMergeNode in="SourceGraphic" />
+                <feMergeNode in="sombra-fondo" />
+                <feMergeNode in="sombra-borde" />
+            </feMerge>
+        </filter>
+        <!-- Para letras chicas, como la firma de Sobre mí -->
+        <filter id="hundido-chico" x="-2%" y="-5%" width="104%" height="115%" color-interpolation-filters="sRGB">
+            <!-- Todo lo que está fuera de la letra, para proyectar sombra hacia adentro -->
+            <feComponentTransfer in="SourceAlpha" result="afuera">
+                <feFuncA type="table" tableValues="1 0" />
+            </feComponentTransfer>
+            <!-- Borde de arriba del corte: marcado y corto -->
+            <feOffset in="afuera" dy="0.8" result="afuera-1" />
+            <feGaussianBlur in="afuera-1" stdDeviation="0.4" result="afuera-1b" />
+            <feFlood flood-color="#2A2825" flood-opacity="0.55" />
+            <feComposite in2="afuera-1b" operator="in" />
+            <feComposite in2="SourceAlpha" operator="in" result="sombra-borde" />
+            <!-- Profundidad: suave y más larga -->
+            <feOffset in="afuera" dy="1.5" result="afuera-2" />
+            <feGaussianBlur in="afuera-2" stdDeviation="0.8" result="afuera-2b" />
+            <feFlood flood-color="#2A2825" flood-opacity="0.08" />
+            <feComposite in2="afuera-2b" operator="in" />
+            <feComposite in2="SourceAlpha" operator="in" result="sombra-fondo" />
+            <!-- Labio de abajo, donde le da la luz: solo por fuera de la letra -->
+            <feOffset in="SourceAlpha" dy="0.6" />
+            <feGaussianBlur stdDeviation="0.2" result="luz-forma" />
+            <feFlood flood-color="#FFFFFF" />
+            <feComposite in2="luz-forma" operator="in" />
+            <feComposite in2="SourceAlpha" operator="out" result="luz" />
+            <feMerge>
+                <feMergeNode in="luz" />
+                <feMergeNode in="SourceGraphic" />
+                <feMergeNode in="sombra-fondo" />
+                <feMergeNode in="sombra-borde" />
+            </feMerge>
+        </filter>
+    </svg>
 
     <!-- 1. HERO + NAV -->
     <header class="hero" id="inicio">
@@ -50,7 +148,7 @@
 
         <div class="hero-inner">
             <div class="hero-id">
-                <h1 class="hero-titulo titulo-hundido">MPereira<br /> Design</h1>
+                <h1 class="hero-titulo titulo-hundido titulo-hundido--grande">MPereira<br /> Design</h1>
                 <p class="kicker">Diseñadora UX/UI &amp; Web</p>
                 <p class="hero-bajada">Diseño interfaces y las llevo a la web con HTML, SCSS e IA.</p>
             </div>
@@ -411,7 +509,7 @@
         <!-- 4. SOBRE MÍ: título, presentación, herramientas y la cita -->
         <section class="seccion sobre-mi" id="sobre-mi">
             <div class="ancho-texto">
-                <h2 class="sobre-mi-titulo titulo-hundido">Sobre mí</h2>
+                <h2 class="sobre-mi-titulo titulo-hundido titulo-hundido--grande">Sobre mí</h2>
                 <p class="sobre-mi-bio">Soy Micaela, diseñadora UX/UI y web. Diseño interfaces y páginas web, y las construyo en HTML y SCSS con un flujo de trabajo con IA. Trabajo en remoto con equipos internacionales.</p>
                 <div class="herramientas">
                     <h3>Herramientas</h3>
